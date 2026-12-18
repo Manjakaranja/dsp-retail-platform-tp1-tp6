@@ -980,8 +980,7 @@ Liste alimentée dynamiquement avec `Toutes les régions` et les 5 régions pré
 ### Vue globale — Toutes les régions
 Affiche les 4 KPI globaux, les 4 graphiques et le tableau des 20 magasins classés par chiffre d'affaires décroissant.
 
-![Dashboard toutes les régions](images/tp_6/tp6_1_toutereg.jpg)
-
+![Dashboard toutes les régions](images/tp_6/tp6_1_toutereg.png)
 ### Vues filtrées par région
 
 | Région sélectionnée | Magasins affichés (4 par région) | Capture |
