@@ -73,6 +73,7 @@ Ce projet est une **suite de TP** dont l'objectif est la mise en place complète
 ├── generate.py
 ├── images
 │   ├── tp_1
+│   ├── tp_2
 │   ├── tp_3
 │   ├── tp_4
 │   ├── tp_5
@@ -766,7 +767,7 @@ hdfs dfs -ls /retail/bronze
 
 # TP4 — Découvrir Flask et REST
 
-Ce TP implémente une API REST simple en **Flask** avec stockage **en mémoire** (indépendant de PostgreSQL), incluant la gestion CRUD des produits (avec validation d'un prix strictement positif) et l'ajout de la ressource `magasins` (`id`, `nom`, `ville`)[cite: 19, 21].
+Ce TP implémente une API REST simple en **Flask** avec stockage **en mémoire** (indépendant de PostgreSQL), incluant la gestion CRUD des produits (avec validation d'un prix strictement positif) et l'ajout de la ressource `magasins` (`id`, `nom`, `ville`).
 
 ---
 
@@ -780,7 +781,7 @@ mkdir -p backend
 ```
 
 ### Point d'attention sur le port (macOS)
-Sur macOS, le port `5000` peut être occupé par **AirPlay Receiver** (réponse `HTTP/1.1 403 Forbidden` avec `Server: AirTunes/...`). L'application `backend/app.py` a donc été lancée sur le port **`5001`** (`app.run(port=5001)`)[cite: 27].
+Sur macOS, le port `5000` peut être occupé par **AirPlay Receiver** (réponse `HTTP/1.1 403 Forbidden` avec `Server: AirTunes/...`). L'application `backend/app.py` a donc été lancée sur le port **`5001`** (`app.run(port=5001)`).
 
 Démarrage du serveur :
 
@@ -788,7 +789,7 @@ Démarrage du serveur :
 python backend/app.py
 ```
 
-![Démarrage et logs Flask](images/tp_4/tp4_app.png)[cite: 27]
+![Démarrage et logs Flask](images/tp_4/tp4_app.png)
 
 ---
 
@@ -805,7 +806,7 @@ python backend/app.py
   * `GET /api/magasins/<int:id>` (`200` ou `404`) : détail d'un magasin.
   * `POST /api/magasins` (`201` ou `400`) : ajout d'un magasin (`nom` et `ville` obligatoires).
   * `PUT /api/magasins/<int:id>` (`200`, `400` ou `404`) : modification d'un magasin.
-  * `DELETE /api/magasins/<int:id>` (`204` ou `404`) : suppression d'un magasin[cite: 20, 21].
+  * `DELETE /api/magasins/<int:id>` (`204` ou `404`) : suppression d'un magasin.
 
 ---
 
@@ -842,13 +843,13 @@ curl -i -X POST http://localhost:5001/api/produits \
   -d '{"nom":"Ecran","prix":-10}'
 ```
 
-![Tests curl partie 1](images/tp_4/tp4_test1.png)[cite: 26]
+![Tests curl partie 1](images/tp_4/tp4_test1.png)
 
-![Tests curl partie 2](images/tp_4/tp4_test2.png)[cite: 25]
+![Tests curl partie 2](images/tp_4/tp4_test2.png)
 
 ### Résultats et interprétation
-* **Statuts HTTP conformes :** `200 OK` sur les `GET` et `PUT`, `201 CREATED` sur les `POST` valides, `204 NO CONTENT` sur le `DELETE`, `404 NOT FOUND` sur l'identifiant inexistant (`999`), et `400 BAD REQUEST` sur le corps incomplet (prix manquant) ou le prix négatif (`-10`)[cite: 21, 25, 26, 27].
-* **Persistance en mémoire :** les listes `produits` et `magasins` résidant uniquement dans la mémoire vive du processus Python, tout arrêt (`Ctrl + C`) et redémarrage du serveur réinitialise les données à leur état initial[cite: 19, 21, 27].
+* **Statuts HTTP conformes :** `200 OK` sur les `GET` et `PUT`, `201 CREATED` sur les `POST` valides, `204 NO CONTENT` sur le `DELETE`, `404 NOT FOUND` sur l'identifiant inexistant (`999`), et `400 BAD REQUEST` sur le corps incomplet (prix manquant) ou le prix négatif (`-10`).
+* **Persistance en mémoire :** les listes `produits` et `magasins` résidant uniquement dans la mémoire vive du processus Python, tout arrêt (`Ctrl + C`) et redémarrage du serveur réinitialise les données à leur état initial.
 
 
 ---
@@ -868,7 +869,7 @@ Ce TP expose les vues analytiques du schéma **`serving`** de PostgreSQL (`retai
 | **`backend/retail_api.py`** | Application Flask principale exposant les routes REST en lecture seule sur le port `5002`. Gère la connexion PostgreSQL via SQLAlchemy (`create_engine`), l'exécution de requêtes paramétrées (`text()`), les filtres (`region`, `categorie`, `ville`), la validation de `limit` (entre `1` et `10`) et le test de santé `/api/health`. |
 | **Base PostgreSQL `retail_dw`** (port `5432`, via Docker) | Entrepôt de données contenant le schéma **`serving`**, interrogé par l'API. Les vues existantes sont lues telles quelles sans modification. |
 | **DBeaver** | Client SQL utilisé pour inspecter les colonnes réelles des vues `serving` et exécuter les requêtes de contrôle afin de comparer les résultats tabulaires avec les réponses JSON de l'API. |
-| **`images/tp_5/`** | Dossier regroupant les captures d'écran de validation : réponses JSON de l'API dans le navigateur (`tp5_2*.png` / `.png`) et résultats équivalents dans DBeaver (`tp5_3*_db.png`). |
+| **`images/tp_5/`** | Dossier regroupant les captures d'écran de validation : réponses JSON de l'API dans le navigateur (`tp5_2*.png`) et résultats équivalents dans DBeaver (`tp5_3*_db.png`). |
 | **`README.md`** | Documentation du TP5 récapitulant l'architecture, les endpoints, les tests et la comparaison API vs DBeaver. |
 
 ---
@@ -998,7 +999,7 @@ Ce TP met en place un tableau de bord web léger (**HTML / CSS / JavaScript / Ch
    ```
 3. Ouvrir le dashboard dans le navigateur :
    ```text
-   [http://127.0.0.1:5002/dashboard](http://127.0.0.1:5002/dashboard)
+   http://127.0.0.1:5002/dashboard
    ```
 
 ---
