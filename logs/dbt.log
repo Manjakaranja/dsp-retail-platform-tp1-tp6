@@ -1,0 +1,109 @@
+[0m11:07:41.713012 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108a06120>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d2a750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d2a4b0>]}
+
+
+============================== 11:07:41.716423 | 4ddfab74-dd7d-4dbd-a3ff-7b2f80fe5b6d ==============================
+[0m11:07:41.716423 [info ] [MainThread]: Running with dbt=1.12.8
+[0m11:07:41.716846 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'debug': 'False', 'use_colors': 'True', 'log_path': 'logs', 'target_path': 'None', 'printer_width': '80', 'maximum_seed_size_mib': '1', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'quiet': 'False', 'version_check': 'True', 'fail_fast': 'False', 'no_print': 'None', 'invocation_command': 'dbt init retail_dw', 'introspect': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'warn_error': 'None', 'static_parser': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/Users/manjakaranjatoson/.dbt_retail', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'empty': 'None'}
+[0m11:07:41.724713 [debug] [MainThread]: Starter project path: /Users/manjakaranjatoson/Desktop/A_I/FORTUNEO_x_DIGITAL_SCHOOL/PROJET_DSP/datawarehouse/retail-data-platform/.venvDW/lib/python3.12/site-packages/dbt/include/starter_project
+[0m11:07:41.729266 [info ] [MainThread]: Setting up your profile.
+[0m11:08:10.783526 [info ] [MainThread]: Profile retail_dw written to /Users/manjakaranjatoson/.dbt_retail/profiles.yml using target's profile_template.yml and your supplied values.
+[0m11:08:10.785984 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m11:08:10.786855 [info ] [MainThread]: dbt version: 1.12.8
+[0m11:08:10.787242 [info ] [MainThread]: python version: 3.12.12
+[0m11:08:10.787574 [info ] [MainThread]: python path: /Users/manjakaranjatoson/Desktop/A_I/FORTUNEO_x_DIGITAL_SCHOOL/PROJET_DSP/datawarehouse/retail-data-platform/.venvDW/bin/python
+[0m11:08:10.788328 [info ] [MainThread]: os info: macOS-15.8.1-arm64-arm-64bit
+[0m11:08:10.815530 [info ] [MainThread]: Using profiles dir at /Users/manjakaranjatoson/.dbt_retail
+[0m11:08:10.815906 [info ] [MainThread]: Using profiles.yml file at /Users/manjakaranjatoson/.dbt_retail/profiles.yml
+[0m11:08:10.816133 [info ] [MainThread]: Using dbt_project.yml file at /Users/manjakaranjatoson/Desktop/A_I/FORTUNEO_x_DIGITAL_SCHOOL/PROJET_DSP/datawarehouse/retail-data-platform/retail_dw/dbt_project.yml
+[0m11:08:10.816551 [info ] [MainThread]: adapter type: postgres
+[0m11:08:10.816760 [info ] [MainThread]: adapter version: 1.11.0
+[0m11:08:10.891253 [info ] [MainThread]: Configuration:
+[0m11:08:10.891622 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m11:08:10.891828 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m11:08:10.892018 [info ] [MainThread]: Required dependencies:
+[0m11:08:10.892289 [debug] [MainThread]: Executing "git --help"
+[0m11:08:10.902634 [debug] [MainThread]: STDOUT: "b"usage : git [-v | --version] [-h | --help] [-C <chemin>] [-c <nom>=<valeur>]\n           [--exec-path[=<chemin>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<chemin>]\n           [--work-tree=<chemin>] [--namespace=<nom>] [--config-env=<nom>=<var-d-env>] \n           <commande> [<args>]\n\nCi-dessous les commandes Git habituelles dans diverses situations\xc2\xa0:\n\nd\xc3\xa9marrer une zone de travail (voir aussi\xc2\xa0: git help tutorial)\n   clone      Cloner un d\xc3\xa9p\xc3\xb4t dans un nouveau r\xc3\xa9pertoire\n   init       Cr\xc3\xa9er un d\xc3\xa9p\xc3\xb4t Git vide ou r\xc3\xa9initialiser un existant\n\ntravailler sur la modification actuelle (voir aussi\xc2\xa0: git help revisions)\n   add        Ajouter le contenu de fichiers dans l'index\n   mv         D\xc3\xa9placer ou renommer un fichier, un r\xc3\xa9pertoire, ou un lien symbolique\n   restore    Restaurer les fichiers l'arbre de travail\n   rm         Supprimer des fichiers de la copie de travail et de l'index\n\nexaminer l'historique et l'\xc3\xa9tat (voir aussi\xc2\xa0: git help revisions)\n   bisect     Trouver par recherche binaire la modification qui a introduit un bogue\n   diff       Afficher les changements entre les validations, entre validation et copie de travail, etc\n   grep       Afficher les lignes correspondant \xc3\xa0 un motif\n   log        Afficher l'historique des validations\n   show       Afficher diff\xc3\xa9rents types d'objets\n   status     Afficher l'\xc3\xa9tat de la copie de travail\n\nagrandir, marquer et modifier votre historique\n   backfill   T\xc3\xa9l\xc3\xa9charger les objets manquants dans un clone partiel\n   branch     Lister, cr\xc3\xa9er ou supprimer des branches\n   commit     Enregistrer les modifications dans le d\xc3\xa9p\xc3\xb4t\n   merge      Fusionner deux ou plusieurs historiques de d\xc3\xa9veloppement ensemble\n   rebase     R\xc3\xa9application des commits sur le sommet de l'autre base\n   reset      R\xc3\xa9initialiser la HEAD courante \xc3\xa0 l'\xc3\xa9tat sp\xc3\xa9cifi\xc3\xa9\n   switch     Basculer de branche\n   tag        Cr\xc3\xa9er, lister, supprimer ou v\xc3\xa9rifier les \xc3\xa9tiquettes\n\ncollaborer (voir aussi\xc2\xa0: git help workflows)\n   fetch      T\xc3\xa9l\xc3\xa9charger les objets et r\xc3\xa9f\xc3\xa9rences depuis un autre d\xc3\xa9p\xc3\xb4t\n   pull       Rapatrier et int\xc3\xa9grer un autre d\xc3\xa9p\xc3\xb4t ou une branche locale\n   push       Mettre \xc3\xa0 jour les r\xc3\xa9f\xc3\xa9rences distantes ainsi que les objets associ\xc3\xa9s\n\n'git help -a' et 'git help -g' listent les sous-commandes disponibles et\nquelques concepts. Voir 'git help <commande>' ou 'git help <concept>'\npour en lire plus \xc3\xa0 propos d'une commande sp\xc3\xa9cifique ou d'un concept.\nVoir 'git help git' pour un survol du syst\xc3\xa8me.\n""
+[0m11:08:10.903591 [debug] [MainThread]: STDERR: "b''"
+[0m11:08:10.904102 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m11:08:10.904403 [info ] [MainThread]: Connection:
+[0m11:08:10.904667 [info ] [MainThread]:   host: localhost
+[0m11:08:10.904860 [info ] [MainThread]:   port: 5432
+[0m11:08:10.905040 [info ] [MainThread]:   user: admin
+[0m11:08:10.905212 [info ] [MainThread]:   database: retail_dw
+[0m11:08:10.905381 [info ] [MainThread]:   schema: dbt_retail
+[0m11:08:10.905547 [info ] [MainThread]:   connect_timeout: 10
+[0m11:08:10.905711 [info ] [MainThread]:   role: None
+[0m11:08:10.905879 [info ] [MainThread]:   search_path: None
+[0m11:08:10.906042 [info ] [MainThread]:   keepalives_idle: 0
+[0m11:08:10.906205 [info ] [MainThread]:   sslmode: None
+[0m11:08:10.906369 [info ] [MainThread]:   sslcert: None
+[0m11:08:10.906531 [info ] [MainThread]:   sslkey: None
+[0m11:08:10.906695 [info ] [MainThread]:   sslrootcert: None
+[0m11:08:10.906860 [info ] [MainThread]:   application_name: dbt
+[0m11:08:10.907020 [info ] [MainThread]:   autocommit: False
+[0m11:08:10.907182 [info ] [MainThread]:   retries: 1
+[0m11:08:10.907630 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m11:08:11.001026 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m11:08:11.031089 [debug] [MainThread]: Using postgres connection "debug"
+[0m11:08:11.031415 [debug] [MainThread]: On debug: select 1 as id
+[0m11:08:11.031625 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:08:11.059060 [debug] [MainThread]: SQL status: SELECT 1 in 0.027 seconds
+[0m11:08:11.059868 [debug] [MainThread]: On debug: Close
+[0m11:08:11.060145 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m11:08:11.060513 [info ] [MainThread]: [32mAll checks passed![0m
+[0m11:08:11.060889 [info ] [MainThread]: Your new dbt project "retail_dw" was created!
+Initialized new project in /Users/manjakaranjatoson/Desktop/A_I/FORTUNEO_x_DIGITAL_SCHOOL/PROJET_DSP/datawarehouse/retail-data-platform/retail_dw/retail_dw
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:08:11.062965 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 29.417057, "process_in_blocks": "0", "process_kernel_time": 0.219179, "process_mem_max_rss": "134594560", "process_out_blocks": "0", "process_user_time": 1.283624}
+[0m11:08:11.063364 [debug] [MainThread]: Command `dbt init` succeeded at 11:08:11.063289 after 29.42 seconds
+[0m11:08:11.063618 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m11:08:11.063866 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109e29490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107d0af90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108cf2fc0>]}
+[0m11:08:11.064161 [debug] [MainThread]: Flushing usage events
+[0m11:08:11.636095 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:50:08.503715 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1114bab70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112c9c440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112c9c050>]}
+
+
+============================== 15:50:08.508837 | 6b42effb-d95f-44ca-bf12-7bc693b1a387 ==============================
+[0m15:50:08.508837 [info ] [MainThread]: Running with dbt=1.12.8
+[0m15:50:08.509372 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'debug': 'False', 'introspect': 'True', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'partial_parse': 'True', 'fail_fast': 'False', 'static_parser': 'True', 'hints_enabled': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'version_check': 'True', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'log_path': 'logs', 'printer_width': '80', 'quiet': 'False', 'profiles_dir': '/Users/manjakaranjatoson/.dbt_retail', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'warn_error': 'None', 'target_path': 'None', 'invocation_command': 'dbt test --select quantites_valides', 'empty': 'None'}
+[0m15:50:08.510145 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/manjakaranjatoson/Desktop/A_I/FORTUNEO_x_DIGITAL_SCHOOL/PROJET_DSP/datawarehouse/retail-data-platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:50:08.512673 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 0.08473825, "process_in_blocks": "0", "process_kernel_time": 0.185085, "process_mem_max_rss": "117030912", "process_out_blocks": "0", "process_user_time": 1.0936}
+[0m15:50:08.513245 [debug] [MainThread]: Command `dbt test` failed at 15:50:08.513160 after 0.09 seconds
+[0m15:50:08.513553 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112c9c050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112c9da30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112c9dc10>]}
+[0m15:50:08.513846 [debug] [MainThread]: Flushing usage events
+[0m15:50:08.952376 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:57:56.718423 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107cd7a70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111c2faa0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x113077d70>]}
+
+
+============================== 15:57:56.722327 | f7097cee-2104-431a-b9e7-f52157771ab1 ==============================
+[0m15:57:56.722327 [info ] [MainThread]: Running with dbt=1.12.8
+[0m15:57:56.722761 [debug] [MainThread]: running dbt with arguments {'write_json': 'True', 'target_path': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt run', 'static_parser': 'True', 'log_cache_events': 'False', 'use_colors': 'True', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'quiet': 'False', 'profiles_dir': '/Users/manjakaranjatoson/.dbt_retail', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'introspect': 'True', 'log_format': 'default', 'maximum_seed_size_mib': '1', 'debug': 'False', 'log_path': 'logs', 'empty': 'False', 'cache_selected_only': 'False', 'version_check': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'warn_error': 'None'}
+[0m15:57:56.723237 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/manjakaranjatoson/Desktop/A_I/FORTUNEO_x_DIGITAL_SCHOOL/PROJET_DSP/datawarehouse/retail-data-platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:57:56.725318 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.07359046, "process_in_blocks": "0", "process_kernel_time": 0.163535, "process_mem_max_rss": "116260864", "process_out_blocks": "0", "process_user_time": 1.037446}
+[0m15:57:56.725709 [debug] [MainThread]: Command `dbt run` failed at 15:57:56.725649 after 0.07 seconds
+[0m15:57:56.725963 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107cd7a70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1130a01d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1130a1bb0>]}
+[0m15:57:56.726197 [debug] [MainThread]: Flushing usage events
+[0m15:57:57.108033 [debug] [MainThread]: An error was encountered while trying to flush usage events

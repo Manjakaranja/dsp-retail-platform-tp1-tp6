@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: retail_staging
+    schema: staging
+    tables:
+      - name: produits
+      - name: clients
+      - name: commandes
+      - name: lignes_commandes
+      - name: magasins

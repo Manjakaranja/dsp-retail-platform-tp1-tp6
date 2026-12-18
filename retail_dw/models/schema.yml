@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: stg_produits
+    description: "Vue de préparation des produits nettoyés depuis la zone staging."
+    columns:
+      - name: produit_id
+        description: "Identifiant unique du produit."
+        data_tests:
+          - unique
+          - not_null
+      - name: nom
+        description: "Nom du produit nettoyé (espaces superflus supprimés)."
+      - name: categorie
+        description: "Catégorie principale du produit."
+      - name: sous_categorie
+        description: "Sous-catégorie du produit."
+      - name: marque
+        description: "Marque du produit."
+
+  - name: stg_clients
+    description: "Vue de préparation des clients nettoyés depuis la zone staging."
+    columns:
+      - name: client_id
+        description: "Identifiant unique du client."
+        data_tests:
+          - unique
+          - not_null
+      - name: nom
+        description: "Nom du client nettoyé (espaces superflus supprimés)."
+      - name: ville
+        description: "Ville de résidence du client."
+      - name: segment
+        description: "Segment commercial du client (ex. Particulier, Entreprise)."
+
+  - name: ventes_enrichies
+    description: "Table des lignes de commandes enrichies avec les attributs produits et les métriques financières."
+    columns:
+      - name: ligne_id
+        description: "Identifiant unique de la ligne de commande."
+        data_tests:
+          - unique
+          - not_null
+      - name: commande_id
+        description: "Identifiant de la commande associée."
+      - name: produit_id
+        description: "Identifiant du produit vendu."
+        data_tests:
+          - not_null
+      - name: produit
+        description: "Nom du produit vendu."
+      - name: categorie
+        description: "Catégorie du produit vendu."
+      - name: sous_categorie
+        description: "Sous-catégorie du produit vendu."
+      - name: quantite
+        description: "Quantité d'articles commandés sur la ligne."
+      - name: chiffre_affaires
+        description: "Chiffre d'affaires de la ligne (quantite * prix_unitaire)."
+      - name: cout_total
+        description: "Coût d'achat total de la ligne (quantite * cout_unitaire)."
+      - name: marge
+        description: "Marge brute dégagée sur la ligne (quantite * (prix_unitaire - cout_unitaire))."
+
+  - name: ventes_par_produit
+    description: "Table d'agrégation du chiffre d'affaires et des quantités vendues par sous-catégorie de produit."
+    columns:
+      - name: sous_categorie
+        description: "Sous-catégorie de produit regroupée."
+        data_tests:
+          - unique
+          - not_null
+      - name: chiffre_affaires
+        description: "Chiffre d'affaires cumulé sur la sous-catégorie."
+      - name: quantite
+        description: "Volume total d'articles vendus sur la sous-catégorie."
+        data_tests:
+          - not_null
+
+
+  - name: ventes_par_categorie
+    description: "Table d'agrégation du chiffre d'affaires et des quantités vendues par catégorie de produit."
+    columns:
+      - name: categorie
+        description: "Catégorie de produit regroupée."
+        data_tests:
+          - unique
+          - not_null
+      - name: chiffre_affaires
+        description: "Chiffre d'affaires cumulé sur la catégorie."
+      - name: quantite
+        description: "Volume total d'articles vendus sur la catégorie."
+        data_tests:
+          - not_null

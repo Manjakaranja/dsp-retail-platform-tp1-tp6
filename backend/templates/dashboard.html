@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Retail Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f3f4f6; color: #111827; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    select, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #d1d5db; background: white; font-size: 14px; }
+    button { background: #2563eb; color: white; border: none; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .kpis, .charts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 20px; }
+    section { background: white; padding: 18px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #f9fafb; }
+    td.num, th.num { text-align: right; }
+    #error { color: #dc2626; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Retail Analytics</h1>
+    <div class="controls">
+      <label for="regionFilter">Région :</label>
+      <select id="regionFilter">
+        <option value="">Toutes les régions</option>
+      </select>
+      <button id="refreshBtn" type="button">Actualiser</button>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <section>CA<h2 id="ca">--</h2></section>
+    <section>Marge<h2 id="marge">--</h2></section>
+    <section>Commandes<h2 id="commandes">--</h2></section>
+    <section>Panier moyen<h2 id="panier">--</h2></section>
+  </div>
+
+  <div class="charts">
+    <section><h3>Catégories</h3><canvas id="categories"></canvas></section>
+    <section><h3>Régions</h3><canvas id="regions"></canvas></section>
+    <section><h3>Top produits</h3><canvas id="produits"></canvas></section>
+    <section><h3>Magasins</h3><canvas id="magasins"></canvas></section>
+  </div>
+
+  <section>
+    <h3>Tableau des magasins</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Magasin</th>
+          <th>Ville</th>
+          <th>Région</th>
+          <th class="num">Commandes</th>
+          <th class="num">Quantité</th>
+          <th class="num">CA</th>
+          <th class="num">Marge</th>
+          <th class="num">Taux marge</th>
+        </tr>
+      </thead>
+      <tbody id="magasinsTable"></tbody>
+    </table>
+  </section>
+
+  <p id="error"></p>
+
+  <script>
+    const euro = v => v == null ? "--" : Number(v).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+    const ent = v => v == null ? "--" : Number(v).toLocaleString("fr-FR");
+    const charts = {};
+
+    async function getData(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`HTTP ${r.status} sur ${url}`);
+      return r.json();
+    }
+
+    function renderChart(id, labels, values, datasetLabel, type = "bar") {
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(document.getElementById(id), {
+        type,
+        data: {
+          labels,
+          datasets: [{ label: datasetLabel, data: values.map(Number) }]
+        },
+        options: { responsive: true }
+      });
+    }
+
+    function renderTableMagasins(rows) {
+      const tbody = document.getElementById("magasinsTable");
+      tbody.innerHTML = rows.map(m => `
+        <tr>
+          <td>${m.nom}</td>
+          <td>${m.ville}</td>
+          <td>${m.region}</td>
+          <td class="num">${ent(m.nombre_commandes)}</td>
+          <td class="num">${ent(m.quantite_vendue)}</td>
+          <td class="num">${euro(m.chiffre_affaires)}</td>
+          <td class="num">${euro(m.marge)}</td>
+          <td class="num">${Number(m.taux_marge_pct).toFixed(2)} %</td>
+        </tr>
+      `).join("");
+    }
+
+    async function chargerRegionsSelect() {
+      const select = document.getElementById("regionFilter");
+      const current = select.value;
+      const regions = await getData("/api/ventes/regions");
+      select.innerHTML = '<option value="">Toutes les régions</option>' +
+        regions.map(r => `<option value="${r.region}">${r.region}</option>`).join("");
+      select.value = current;
+      return regions;
+    }
+
+    async function init() {
+      const errorEl = document.getElementById("error");
+      errorEl.textContent = "";
+      try {
+        const regionSelectionnee = document.getElementById("regionFilter").value;
+
+        const [k, categories, allRegions, produits, allMagasins] = await Promise.all([
+          getData("/api/kpi"),
+          getData("/api/ventes/categories"),
+          chargerRegionsSelect(),
+          getData("/api/produits/top"),
+          getData("/api/magasins/performance")
+        ]);
+
+        const regionsAffichees = regionSelectionnee
+          ? allRegions.filter(r => r.region === regionSelectionnee)
+          : allRegions;
+
+        const magasinsAffiches = regionSelectionnee
+          ? allMagasins.filter(m => m.region === regionSelectionnee)
+          : allMagasins;
+
+        document.getElementById("ca").textContent = euro(k.chiffre_affaires);
+        document.getElementById("marge").textContent = euro(k.marge_totale);
+        document.getElementById("commandes").textContent = ent(k.nombre_commandes);
+        document.getElementById("panier").textContent = euro(k.panier_moyen);
+
+        renderChart("categories", categories.map(x => x.categorie), categories.map(x => x.chiffre_affaires), "chiffre_affaires");
+        renderChart("regions", regionsAffichees.map(x => x.region), regionsAffichees.map(x => x.chiffre_affaires), "chiffre_affaires", "doughnut");
+        renderChart("produits", produits.map(x => x.nom), produits.map(x => x.quantite_vendue), "quantite_vendue");
+        renderChart("magasins", magasinsAffiches.map(x => x.nom), magasinsAffiches.map(x => x.chiffre_affaires), "chiffre_affaires");
+        renderTableMagasins(magasinsAffiches);
+      } catch (e) {
+        errorEl.textContent = e.message;
+      }
+    }
+
+    document.getElementById("regionFilter").addEventListener("change", init);
+    document.getElementById("refreshBtn").addEventListener("click", init);
+    init();
+  </script>
+</body>
+</html>
