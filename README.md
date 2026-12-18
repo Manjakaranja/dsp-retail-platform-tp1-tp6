@@ -639,7 +639,7 @@ Supprime les clés nulles/dupliquées, caste `prix_unitaire` et `cout_unitaire` 
 docker compose exec spark /opt/spark/bin/spark-submit spark/02_silver.py
 ```
 
-![Exécution Silver](images/tp_3/02_silver.py.jpg)
+![Exécution Silver](images/tp_3/02_silver.py.png)
 
 ### Agrégation métier — Gold (`03_gold.py`)
 Joint `lignes_commandes` et `produits`, calcule `chiffre_affaires` et `marge`, agrège par `categorie` et enregistre en Parquet dans `datalake/gold/ventes_par_categorie`.
@@ -648,7 +648,7 @@ Joint `lignes_commandes` et `produits`, calcule `chiffre_affaires` et `marge`, a
 docker compose exec spark /opt/spark/bin/spark-submit spark/03_gold.py
 ```
 
-![Exécution Gold](images/tp_3/03_gold.py.jpg)
+![Exécution Gold](images/tp_3/03_gold.py.png)
 
 * **Interprétation :** `Électroménager` arrive en tête du chiffre d'affaires (`39 688 261,00`), suivi de `Téléphonie` (`37 927 659,00`), `Accessoires` (`33 109 095,00`) et `Informatique` (`29 813 233,00`). `Téléphonie` vend légèrement plus d'unités (`48 278` contre `47 126`), mais `Électroménager` dégage davantage de CA et de marge (`14 828 973,14`).
 
@@ -689,7 +689,7 @@ Jointure `lignes_commandes` × `commandes` × `magasins` :
 docker compose exec spark /opt/spark/bin/spark-submit spark/06_gold_magasins.py
 ```
 
-![CA par magasin](images/tp_3/06_gold_magasins.py.jpg)
+![CA par magasin](images/tp_3/06_gold_magasins.py.png)
 
 * **Interprétation :** **`M009` — Retail Bordeaux 9** est en tête (`7 521 818,00` de CA et `2 703 360,17` de marge), suivi de `M020` — *Retail Marseille 20* (`7 427 117,00`) et `M006` — *Retail Paris 6* (`7 315 922,00`). Les performances sont relativement équilibrées entre les magasins et les régions.
 
@@ -808,7 +808,7 @@ curl -i -X POST http://localhost:5001/api/produits \
   -d '{"nom":"Ecran","prix":-10}'
 ```
 
-![Tests curl partie 1](images/tp_4/tp4_test1.jpg)[cite: 26]
+![Tests curl partie 1](images/tp_4/tp4_test1.png)[cite: 26]
 
 ![Tests curl partie 2](images/tp_4/tp4_test2.png)[cite: 25]
 
@@ -834,7 +834,7 @@ Ce TP expose les vues analytiques du schéma **`serving`** de PostgreSQL (`retai
 | **`backend/retail_api.py`** | Application Flask principale exposant les routes REST en lecture seule sur le port `5002`. Gère la connexion PostgreSQL via SQLAlchemy (`create_engine`), l'exécution de requêtes paramétrées (`text()`), les filtres (`region`, `categorie`, `ville`), la validation de `limit` (entre `1` et `10`) et le test de santé `/api/health`. |
 | **Base PostgreSQL `retail_dw`** (port `5432`, via Docker) | Entrepôt de données contenant le schéma **`serving`**, interrogé par l'API. Les vues existantes sont lues telles quelles sans modification. |
 | **DBeaver** | Client SQL utilisé pour inspecter les colonnes réelles des vues `serving` et exécuter les requêtes de contrôle afin de comparer les résultats tabulaires avec les réponses JSON de l'API. |
-| **`images/tp_5/`** | Dossier regroupant les captures d'écran de validation : réponses JSON de l'API dans le navigateur (`tp5_2*.png` / `.jpg`) et résultats équivalents dans DBeaver (`tp5_3*_db.jpg`). |
+| **`images/tp_5/`** | Dossier regroupant les captures d'écran de validation : réponses JSON de l'API dans le navigateur (`tp5_2*.png` / `.png`) et résultats équivalents dans DBeaver (`tp5_3*_db.png`). |
 | **`README.md`** | Documentation du TP5 récapitulant l'architecture, les endpoints, les tests et la comparaison API vs DBeaver. |
 
 ---
@@ -893,30 +893,43 @@ Les résultats retournés par Flask correspondent exactement aux requêtes SQL e
 
 #### `/api/kpi` vs `serving.kpi_global`
 ![API KPI](images/tp_5/tp5_2kpi.png)
-![DBeaver KPI](images/tp_5/tp5_3kpi_db.jpg)
+
+![DBeaver KPI](images/tp_5/tp5_3kpi_db.png)
 
 #### `/api/ventes/regions` vs `serving.ventes_par_region`
 Le test filtré sur `?region=Occitanie` renvoie `[]` car la région **Occitanie** n'est pas présente dans la vue `serving.ventes_par_region`. En appelant l'endpoint sans filtre (`/api/ventes/regions`), les 5 régions présentes (`Nouvelle-Aquitaine`, `Provence-Alpes-Côte d'Azur`, `Île-de-France`, `Auvergne-Rhône-Alpes`, `Hauts-de-France`) sont bien retournées avec les mêmes valeurs que dans DBeaver.
 
 ![API régions Occitanie](images/tp_5/tp5_2region.png)
-![DBeaver régions](images/tp_5/tp5_3region_db.jpg)
+
+![DBeaver régions](images/tp_5/tp5_3region_db.png)
 
 #### `/api/ventes/categories` vs `serving.ventes_par_categorie`
+
 ![API catégories](images/tp_5/tp5_2categorie.png)
-![DBeaver catégories](images/tp_5/tp5_3categorie_db.jpg)
+
+![DBeaver catégories](images/tp_5/tp5_3categorie_db.png)
 
 #### `/api/produits/top` vs `serving.top_produits`
-![API top produits 1](images/tp_5/tp5_2produit1.jpg)
+
+![API top produits 1](images/tp_5/tp5_2produit1.png)
+
 ![API top produits 2](images/tp_5/tp5_2produit2.png)
-![DBeaver top produits](images/tp_5/tp5_3produit_db.jpg)
+
+![DBeaver top produits](images/tp_5/tp5_3produit_db.png)
 
 #### `/api/magasins/performance` vs `serving.performance_magasins`
-![API magasins 1](images/tp_5/tp5_2perfo1.jpg)
-![API magasins 2](images/tp_5/tp5_2perfo2.jpg)
-![API magasins 3](images/tp_5/tp5_2perfo3.jpg)
-![API magasins 4](images/tp_5/tp5_2perfo4.jpg)
-![API magasins 5](images/tp_5/tp5_2perfo5.jpg)
-![DBeaver magasins](images/tp_5/tp5_3perfo_db.jpg)
+
+![API magasins 1](images/tp_5/tp5_2perfo1.png)
+
+![API magasins 2](images/tp_5/tp5_2perfo2.png)
+
+![API magasins 3](images/tp_5/tp5_2perfo3.png)
+
+![API magasins 4](images/tp_5/tp5_2perfo4.png)
+
+![API magasins 5](images/tp_5/tp5_2perfo5.png)
+
+![DBeaver magasins](images/tp_5/tp5_3perfo_db.png)
 
 
 ---
