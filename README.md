@@ -375,6 +375,7 @@ retail_dw/
 │   ├── stg_produits.sql         # Vue de nettoyage des produits (materialized='view')
 │   ├── stg_clients.sql          # Vue de nettoyage des clients (materialized='view')
 │   ├── ventes_enrichies.sql     # Table des ventes enrichies avec CA, coût et marge (materialized='table')
+│   ├── ventes_par_categorie.sql # Table d'agrégation des ventes par catégorie (materialized='table')   
 │   └── ventes_par_produit.sql   # Table d'agrégation des ventes par sous-catégorie (materialized='table')
 └── tests/
     └── quantites_valides.sql    # Test métier vérifiant qu'aucune quantité n'est <= 0 ou NULL
@@ -466,18 +467,51 @@ dbt docs generate
 dbt docs serve --port 8081
 ```
 
-* Ouvrir **`http://localhost:8081`** dans le navigateur pour consulter le catalogue de colonnes, les descriptions et le graphe de lignage interactif.
-* Arrêter le serveur local dans le terminal avec **`Ctrl + C`**.
+- Ouvrir **`http://localhost:8081`** dans le navigateur pour consulter le catalogue de colonnes, les descriptions et le graphe de lignage interactif.
+- Arrêter le serveur local dans le terminal avec **`Ctrl + C`**.
+
+### Aperçu de la documentation générée (`dbt docs`)
+
+* **Page d'accueil et arborescence du projet (`retail_dw`)**  
+  ![Accueil dbt docs](images/tp_2/tp2_1_docs_accueil.png)
+* **Modèle `ventes_par_produit` (colonnes, description, tests et code SQL)**  
+  ![Fiche ventes_par_produit](images/tp_2/tp2_2_docs_ventes_par_produit.png)
+  ![Tests et dépendances ventes_par_produit](images/tp_2/tp2_3_docs_tests_dependances.png)
+  ![Code SQL ventes_par_produit](images/tp_2/tp2_4_docs_code_sql.png)
+* **Modèle `ventes_enrichies` et aperçu du lignage**  
+  ![Fiche ventes_enrichies](images/tp_2/tp2_5_docs_ventes_enrichies_dag.png)
+* **Modèle `ventes_par_categorie`**  
+  ![Fiche ventes_par_categorie](images/tp_2/tp2_7_docs_ventes_par_categorie.png)
+* **Graphe de lignage complet (DAG)**  
+  ![Lineage Graph complet](images/tp_2/tp2_8_docs_lineage_complet.png)
 
 ---
 
 ## 5. Vérification dans PostgreSQL / DBeaver
 
 Après exécution de `dbt run` ou `dbt build`, actualiser le schéma `dbt_retail` dans DBeaver (`F5`) et vérifier les objets générés :
+
 ```sql
 SELECT * FROM dbt_retail.ventes_enrichies LIMIT 10;
 SELECT * FROM dbt_retail.ventes_par_produit ORDER BY chiffre_affaires DESC;
 ```
+
+* **Contenu de `dbt_retail.ventes_par_produit` (10 sous-catégories)**  
+  ![DBeaver ventes_par_produit](images/tp_2/tp2_6_dbeaver_ventes_par_produit.png)
+
+### Réconciliation `dbt_retail` vs `serving`
+
+Comparaison directe par catégorie entre le modèle dbt (`dbt_retail.ventes_par_categorie`) et la vue de la couche de restitution du TP1 (`serving.ventes_par_categorie`) :
+
+| Catégorie | Quantité dbt | Quantité serving | Écart Qte | CA dbt | CA serving | Écart CA |
+| :--- | ---: | ---: | :---: | ---: | ---: | :---: |
+| `Informatique` | 40 094 | 40 094 | `0` | 29 813 233 | 29 813 233 | `0` |
+| `Téléphonie` | 48 278 | 48 278 | `0` | 37 927 659 | 37 927 659 | `0` |
+| `Électroménager` | 47 126 | 47 126 | `0` | 39 688 261 | 39 688 261 | `0` |
+| `Accessoires` | 43 545 | 43 545 | `0` | 33 109 095 | 33 109 095 | `0` |
+
+* **Requête de contrôle dans DBeaver (écarts nuls sur les 4 catégories)**  
+  ![Comparaison serving vs dbt](images/tp_2/tp2_9_dbeaver_comparaison_serving_dbt.png)
 
 ## 6. Différences entre une vue et une table
 
